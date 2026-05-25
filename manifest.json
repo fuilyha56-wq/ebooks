@@ -1,0 +1,54 @@
+{
+    "name": "ebooks",
+    "version": "1.0.0",
+    "description": "多平台电子书搜索、下载与推荐插件。",
+    "author": "coco",
+    "dependencies": {
+        "plugins": [],
+        "components": []
+    },
+    "include": [
+        {
+            "component_type": "service",
+            "component_name": "ebooks",
+            "dependencies": [],
+            "enabled": true
+        },
+        {
+            "component_type": "command",
+            "component_name": "ebooks",
+            "dependencies": [],
+            "enabled": true
+        },
+        {
+            "component_type": "tool",
+            "component_name": "search_ebooks",
+            "dependencies": [],
+            "enabled": true
+        },
+        {
+            "component_type": "tool",
+            "component_name": "download_ebook",
+            "dependencies": [
+                "ebooks:service:ebooks"
+            ],
+            "enabled": true
+        }
+    ],
+    "entry_point": "plugin.py",
+    "min_core_version": "1.0.0",
+    "python_dependencies": [
+        "aiohttp",
+        "aiofiles",
+        "beautifulsoup4",
+        "pillow"
+    ],
+    "dependencies_required": true,
+    "display_name": "ebooks",
+    "categories": [
+        "tool"
+    ],
+    "tags": [
+        "ebooks"
+    ]
+}
